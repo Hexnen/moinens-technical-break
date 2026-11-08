@@ -81,7 +81,9 @@ function syncGMBanner() {
 
 const TOGGLE_ID = "mtb-players-toggle";
 
-// GM toggle button placed directly above the players list (bottom-left).
+// GM toggle: a native-sized icon button inside the players panel's stats row, just before the
+// expand caret, so it lives in the panel and moves with it (collapsed, expanded, any player count).
+// The Players app replaces its content on every render, so this re-inserts idempotently.
 function syncPlayersButton() {
   if (!game.user?.isGM) return;
   const players = document.getElementById("players");
@@ -91,15 +93,21 @@ function syncPlayersButton() {
     btn = document.createElement("button");
     btn.type = "button";
     btn.id = TOGGLE_ID;
+    btn.className = "icon fa-solid fa-screwdriver-wrench";
     btn.addEventListener("click", () => game.settings.set(MODULE_ID, "active", !isActive()));
   }
-  if (btn.nextElementSibling !== players) players.before(btn);
+  const caret = players.querySelector("#players-expand");
+  if (caret) {
+    if (btn.nextElementSibling !== caret) caret.before(btn);
+  } else if (btn.parentElement !== players) {
+    players.prepend(btn); // fallback if the core template ever changes
+  }
   const on = isActive();
-  btn.classList.toggle("active", on);
+  players.classList.toggle("mtb-break-on", on);
   btn.setAttribute("aria-pressed", String(on));
+  btn.setAttribute("aria-label", game.i18n.localize("MTB.ToggleLabel"));
   btn.dataset.tooltipText = game.i18n.localize(on ? "MTB.ToggleOffTooltip" : "MTB.ToggleOnTooltip");
   btn.dataset.tooltipDirection = "RIGHT";
-  btn.innerHTML = `<i class="fa-solid fa-screwdriver-wrench"></i><span>${game.i18n.localize(on ? "MTB.ToggleOn" : "MTB.ToggleOff")}</span>`;
 }
 
 function sync() {

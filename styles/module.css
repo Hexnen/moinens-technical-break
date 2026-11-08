@@ -89,30 +89,43 @@ body.mtb-locked { background: #0d0f12 !important; }
   cursor: pointer;
 }
 
-/* GM toggle above the players list */
-#mtb-players-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: auto;
-  align-self: flex-start;
-  min-width: 140px;
-  margin: 0 0 4px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: var(--font-size-12, 12px);
-  line-height: 1.2;
-  pointer-events: all;
-  cursor: pointer;
-  background: rgba(11, 10, 19, 0.8);
-  border: 1px solid var(--color-border, #444);
-  color: var(--color-text-secondary, #bbb);
+/* GM toggle: icon button in the players panel's stats row, next to the expand caret.
+   Size, padding, background and focus come from core `#players #performance-stats button`. */
+#players {
+  --mtb-on-color: #ffbe46;
+  --mtb-on-bg: rgba(255, 190, 70, 0.16);
+  --mtb-on-border: rgba(255, 190, 70, 0.55);
 }
-#mtb-players-toggle:hover { color: #ffbe46; border-color: rgba(255, 190, 70, 0.6); }
-#mtb-players-toggle.active {
-  background: rgba(60, 40, 8, 0.92);
-  border-color: #ffbe46;
-  color: #ffdf9e;
-  box-shadow: 0 0 8px rgba(255, 190, 70, 0.35);
+body.theme-light #players,
+.themed.theme-light #players {
+  --mtb-on-color: #8a5200;
+  --mtb-on-bg: rgba(138, 82, 0, 0.14);
+  --mtb-on-border: rgba(138, 82, 0, 0.55);
+}
+#players #performance-stats #mtb-players-toggle {
+  /* Pairs with the caret (2px apart instead of the row's 8px gap) and stays narrow, so
+     "Latency 120ms  FPS 144" still fits the 200px panel. */
+  flex: 0 0 18px;
+  width: 18px;
+  margin-inline-end: -6px;
+  border-radius: 4px;
+  font-size: var(--font-size-12, 12px);
+  color: var(--text-color);
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+#players #performance-stats #mtb-players-toggle:hover {
+  color: var(--color-text-emphatic);
+}
+#players #performance-stats #mtb-players-toggle[aria-pressed="true"] {
+  background: var(--mtb-on-bg);
+  color: var(--mtb-on-color);
+}
+#players #performance-stats #mtb-players-toggle[aria-pressed="true"]:hover {
+  background: var(--mtb-on-bg);
+  color: var(--color-text-emphatic);
+}
+/* Break on = players locked out: the panel that lists them carries a quiet amber edge. */
+#players.mtb-break-on #players-active {
+  border-color: var(--mtb-on-border);
+  transition: border-color 150ms ease-out;
 }
