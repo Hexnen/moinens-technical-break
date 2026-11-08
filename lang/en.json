@@ -1,0 +1,13 @@
+{
+  "MTB.Settings.Active.Name": "Technical break active",
+  "MTB.Settings.Active.Hint": "When on, players (non-GM) see only the technical break screen and cannot do anything. Applies immediately to logged-in users.",
+  "MTB.Settings.Title.Name": "Screen title",
+  "MTB.Settings.Title.Hint": "Heading shown to players.",
+  "MTB.Settings.Message.Name": "Message",
+  "MTB.Settings.Message.Hint": "Text under the heading (empty = default).",
+  "MTB.DefaultTitle": "Technical break",
+  "MTB.DefaultMessage": "The game world is being worked on. Please come back later.",
+  "MTB.GMBanner": "Technical break active — players are locked out",
+  "MTB.TurnOff": "Turn off",
+  "MTB.Reload": "Reload page"
+}

@@ -1,0 +1,13 @@
+{
+  "MTB.Settings.Active.Name": "Przerwa techniczna aktywna",
+  "MTB.Settings.Active.Hint": "Gdy włączone, gracze (nie-MG) widzą tylko ekran przerwy technicznej i nie mogą nic robić. Działa od razu dla zalogowanych.",
+  "MTB.Settings.Title.Name": "Tytuł ekranu",
+  "MTB.Settings.Title.Hint": "Nagłówek pokazywany graczom.",
+  "MTB.Settings.Message.Name": "Treść komunikatu",
+  "MTB.Settings.Message.Hint": "Tekst pod nagłówkiem (puste = domyślny).",
+  "MTB.DefaultTitle": "Przerwa techniczna",
+  "MTB.DefaultMessage": "Trwają prace nad światem gry. Wróć za jakiś czas.",
+  "MTB.GMBanner": "Przerwa techniczna aktywna — gracze są zablokowani",
+  "MTB.TurnOff": "Wyłącz",
+  "MTB.Reload": "Odśwież stronę"
+}

@@ -1,0 +1,90 @@
+body.mtb-locked > *:not(#mtb-overlay) {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+body.mtb-locked { background: #0d0f12 !important; }
+
+#mtb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(255, 190, 70, 0.08), transparent 60%),
+    repeating-linear-gradient(-45deg, #111317 0 28px, #15181d 28px 56px);
+  color: #e9e4d8;
+  font-family: var(--font-primary, "Signika", sans-serif);
+  visibility: visible !important;
+  pointer-events: all !important;
+  user-select: none;
+}
+#mtb-overlay .mtb-card {
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  padding: 40px 32px 32px;
+  border-radius: 14px;
+  background: rgba(20, 22, 27, 0.92);
+  border: 1px solid rgba(255, 190, 70, 0.25);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+#mtb-overlay .mtb-icon {
+  font-size: 44px;
+  color: #ffbe46;
+  margin-bottom: 12px;
+  animation: mtb-wiggle 2.4s ease-in-out infinite;
+}
+#mtb-overlay h1 {
+  margin: 0 0 12px;
+  border: none;
+  font-size: 32px;
+  letter-spacing: 0.02em;
+  color: #fff3dc;
+}
+#mtb-overlay p { margin: 0 0 24px; font-size: 17px; line-height: 1.5; color: #c9c3b6; }
+#mtb-overlay .mtb-reload {
+  display: inline-flex;
+  width: auto;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 190, 70, 0.4);
+  background: transparent;
+  color: #ffbe46;
+  font-size: 14px;
+  cursor: pointer;
+}
+#mtb-overlay .mtb-reload:hover { background: rgba(255, 190, 70, 0.12); }
+@keyframes mtb-wiggle { 0%, 30%, 100% { transform: rotate(0); } 10% { transform: rotate(-12deg); } 20% { transform: rotate(10deg); } }
+
+#mtb-gm-banner {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  background: rgba(30, 24, 12, 0.92);
+  border: 1px solid #ffbe46;
+  color: #ffdf9e;
+  font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+#mtb-gm-banner button {
+  width: auto;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #ffbe46;
+  color: #1a1408;
+  border: none;
+  cursor: pointer;
+}
