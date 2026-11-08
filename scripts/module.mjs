@@ -79,11 +79,37 @@ function syncGMBanner() {
   document.body.appendChild(b);
 }
 
+const TOGGLE_ID = "mtb-players-toggle";
+
+// GM toggle button placed directly above the players list (bottom-left).
+function syncPlayersButton() {
+  if (!game.user?.isGM) return;
+  const players = document.getElementById("players");
+  if (!players) return;
+  let btn = document.getElementById(TOGGLE_ID);
+  if (!btn) {
+    btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = TOGGLE_ID;
+    btn.addEventListener("click", () => game.settings.set(MODULE_ID, "active", !isActive()));
+  }
+  if (btn.nextElementSibling !== players) players.before(btn);
+  const on = isActive();
+  btn.classList.toggle("active", on);
+  btn.setAttribute("aria-pressed", String(on));
+  btn.dataset.tooltipText = game.i18n.localize(on ? "MTB.ToggleOffTooltip" : "MTB.ToggleOnTooltip");
+  btn.dataset.tooltipDirection = "RIGHT";
+  btn.innerHTML = `<i class="fa-solid fa-screwdriver-wrench"></i><span>${game.i18n.localize(on ? "MTB.ToggleOn" : "MTB.ToggleOff")}</span>`;
+}
+
 function sync() {
   if (isBlockedUser()) {
     if (isActive()) lock();
     else unlock();
-  } else syncGMBanner();
+  } else {
+    syncGMBanner();
+    syncPlayersButton();
+  }
 }
 
 function refreshOverlayText() {
@@ -135,7 +161,10 @@ Hooks.once("setup", () => {
 Hooks.once("ready", () => {
   if (isBlockedUser() && isActive()) lock(); // re-close windows opened between setup and ready
   syncGMBanner();
+  syncPlayersButton();
 });
+
+Hooks.on("renderPlayers", () => syncPlayersButton());
 
 // Any window that tries to render while locked is closed straight away.
 Hooks.on("renderApplicationV2", app => { if (locked && app.hasFrame) app.close({ animate: false }).catch(() => {}); });

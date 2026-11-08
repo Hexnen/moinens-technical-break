@@ -6,6 +6,7 @@ with a "Turn off" button.
 
 - Settings: *Technical break active*, *Screen title*, *Message* (world scope, applies live).
 - Macro API: `game.modules.get("moinens-technical-break").api.enable() / disable() / toggle()`.
+- GM button above the players list (bottom-left) toggles the break.
 - Turning the break off reloads the players' pages.
 
 Install via manifest URL:

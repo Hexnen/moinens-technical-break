@@ -9,5 +9,9 @@
   "MTB.DefaultMessage": "The game world is being worked on. Please come back later.",
   "MTB.GMBanner": "Technical break active — players are locked out",
   "MTB.TurnOff": "Turn off",
-  "MTB.Reload": "Reload page"
+  "MTB.Reload": "Reload page",
+  "MTB.ToggleOff": "Technical break",
+  "MTB.ToggleOn": "Break active",
+  "MTB.ToggleOnTooltip": "Start the technical break (lock players out)",
+  "MTB.ToggleOffTooltip": "End the technical break"
 }

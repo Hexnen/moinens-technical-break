@@ -9,5 +9,9 @@
   "MTB.DefaultMessage": "Trwają prace nad światem gry. Wróć za jakiś czas.",
   "MTB.GMBanner": "Przerwa techniczna aktywna — gracze są zablokowani",
   "MTB.TurnOff": "Wyłącz",
-  "MTB.Reload": "Odśwież stronę"
+  "MTB.Reload": "Odśwież stronę",
+  "MTB.ToggleOff": "Przerwa techniczna",
+  "MTB.ToggleOn": "Przerwa trwa",
+  "MTB.ToggleOnTooltip": "Włącz przerwę techniczną (zablokuj graczy)",
+  "MTB.ToggleOffTooltip": "Wyłącz przerwę techniczną"
 }
