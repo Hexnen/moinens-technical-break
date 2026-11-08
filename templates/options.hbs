@@ -1,0 +1,56 @@
+<div class="mtb-options-body">
+  {{#if active}}
+  <p class="mtb-options-live"><i class="fa-solid fa-circle" inert></i> {{localize "MTB.Options.LiveNote"}}</p>
+  {{/if}}
+
+  <fieldset>
+    <legend>{{localize "MTB.Options.ScreenLegend"}}</legend>
+    <div class="form-group">
+      <label for="mtb-opt-title">{{localize "MTB.Options.TitleLabel"}}</label>
+      <div class="form-fields">
+        <input type="text" id="mtb-opt-title" name="title" value="{{title}}" placeholder="{{defaultTitle}}" maxlength="120">
+      </div>
+    </div>
+    <div class="form-group stacked">
+      <label for="mtb-opt-message">{{localize "MTB.Options.MessageLabel"}}</label>
+      <textarea id="mtb-opt-message" name="message" rows="4" placeholder="{{defaultMessage}}" aria-describedby="mtb-opt-message-hint">{{message}}</textarea>
+      <p class="hint" id="mtb-opt-message-hint">{{localize "MTB.Options.TextHint"}}</p>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "MTB.Options.AudioLegend"}}</legend>
+    {{#if missing}}
+    <p class="mtb-options-warning" role="status"><i class="fa-solid fa-triangle-exclamation" inert></i> {{localize "MTB.Options.Missing"}}</p>
+    {{/if}}
+    <div class="form-group">
+      <label for="mtb-opt-source">{{localize "MTB.Options.SourceLabel"}}</label>
+      <div class="form-fields">
+        <select id="mtb-opt-source" name="source" aria-describedby="mtb-opt-source-hint">
+          <option value="none" {{#if noneSelected}}selected{{/if}}>{{localize "MTB.Options.Silence"}}</option>
+          {{#each playlists}}
+          <optgroup label="{{name}}">
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{wholeLabel}}</option>
+            {{#each sounds}}
+            <option value="{{value}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </optgroup>
+          {{/each}}
+        </select>
+        <button type="button" class="mtb-preview" data-action="preview" aria-pressed="false">
+          <i class="fa-solid fa-play" inert></i><span>{{localize "MTB.Options.Preview"}}</span>
+        </button>
+      </div>
+      <p class="hint" id="mtb-opt-source-hint">
+        {{#if noPlaylists}}{{localize "MTB.Options.NoPlaylists"}}{{else}}{{localize "MTB.Options.SourceHint"}}{{/if}}
+      </p>
+    </div>
+    <div class="form-group">
+      <label for="mtb-opt-volume">{{localize "MTB.Options.VolumeLabel"}}</label>
+      <div class="form-fields">
+        <range-picker id="mtb-opt-volume" name="volume" value="{{volume}}" min="0" max="100" step="5" aria-describedby="mtb-opt-volume-hint"></range-picker>
+      </div>
+      <p class="hint" id="mtb-opt-volume-hint">{{localize "MTB.Options.VolumeHint"}}</p>
+    </div>
+  </fieldset>
+</div>

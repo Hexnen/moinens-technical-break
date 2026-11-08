@@ -58,7 +58,127 @@ body.mtb-locked { background: #0d0f12 !important; }
   cursor: pointer;
 }
 #mtb-overlay .mtb-reload:hover { background: rgba(255, 190, 70, 0.12); }
+#mtb-overlay .mtb-card:focus { outline: none; }
+#mtb-overlay button:focus-visible {
+  outline: 2px solid #ffbe46;
+  outline-offset: 3px;
+  box-shadow: none;
+}
 @keyframes mtb-wiggle { 0%, 30%, 100% { transform: rotate(0); } 10% { transform: rotate(-12deg); } 20% { transform: rotate(10deg); } }
+
+/* Break music. "blocked": the browser needs one click before audio may start, so the enable
+   button becomes the card's primary action. "playing"/"muted": a quiet now-playing pill. */
+#mtb-overlay .mtb-audio { margin: -4px 0 20px; }
+#mtb-overlay .mtb-audio[hidden] { display: none; }
+#mtb-overlay .mtb-audio-start {
+  display: inline-flex;
+  width: auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background: #ffbe46;
+  color: #1a1408;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+#mtb-overlay .mtb-audio-start:hover { background: #ffcd6e; }
+#mtb-overlay .mtb-audio[data-state="playing"],
+#mtb-overlay .mtb-audio[data-state="muted"] {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 190, 70, 0.25);
+  background: rgba(255, 190, 70, 0.06);
+  font-size: 14px;
+  text-align: left;
+}
+#mtb-overlay .mtb-now {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  align-items: baseline;
+}
+#mtb-overlay .mtb-now-label { flex: none; color: #e9e4d8; }
+#mtb-overlay .mtb-now-sep { flex: none; color: #8d877b; }
+#mtb-overlay .mtb-now-track {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #c9c3b6;
+}
+#mtb-overlay .mtb-audio-mute {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #ffbe46;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+#mtb-overlay .mtb-audio-mute:hover { background: rgba(255, 190, 70, 0.14); }
+#mtb-overlay .mtb-audio[data-state="muted"] .mtb-audio-mute { color: #c9c3b6; }
+#mtb-overlay .mtb-audio[data-state="muted"] .mtb-now-label,
+#mtb-overlay .mtb-audio[data-state="muted"] .mtb-now-track { color: #9a9488; }
+
+/* Three level bars: the one moving thing on the card while music plays. */
+#mtb-overlay .mtb-eq {
+  flex: none;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+#mtb-overlay .mtb-eq i {
+  display: block;
+  width: 3px;
+  height: 12px;
+  border-radius: 1px;
+  background: #ffbe46;
+  transform-origin: bottom;
+  animation: mtb-eq 900ms ease-in-out infinite alternate;
+}
+#mtb-overlay .mtb-eq i:nth-child(2) { animation-duration: 650ms; animation-delay: -300ms; }
+#mtb-overlay .mtb-eq i:nth-child(3) { animation-duration: 1100ms; animation-delay: -500ms; }
+#mtb-overlay .mtb-audio[data-state="muted"] .mtb-eq i {
+  animation: none;
+  transform: scaleY(0.25);
+  background: #8d877b;
+}
+@keyframes mtb-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  #mtb-overlay .mtb-icon { animation: none; }
+  #mtb-overlay .mtb-eq i { animation: none; transform: scaleY(0.6); }
+  #mtb-overlay .mtb-eq i:nth-child(2) { transform: scaleY(1); }
+  #mtb-overlay .mtb-eq i:nth-child(3) { transform: scaleY(0.4); }
+}
+
+/* Anything that reaches the browser's top layer (popovers, modal dialogs) would paint above
+   the overlay regardless of z-index: keep it invisible while locked. */
+body.mtb-locked :popover-open:not(#mtb-overlay *),
+body.mtb-locked dialog[open]:not(#mtb-overlay *) {
+  visibility: hidden !important;
+}
+body.mtb-locked dialog::backdrop { display: none !important; }
 
 #mtb-gm-banner {
   position: fixed;
@@ -88,6 +208,61 @@ body.mtb-locked { background: #0d0f12 !important; }
   border: none;
   cursor: pointer;
 }
+#mtb-gm-banner .mtb-banner-options {
+  margin-left: 2px;
+  background: transparent;
+  color: #ffdf9e;
+  border: 1px solid rgba(255, 190, 70, 0.5);
+  transition: background-color 150ms ease-out;
+}
+#mtb-gm-banner .mtb-banner-options:hover { background: rgba(255, 190, 70, 0.14); }
+#mtb-gm-banner button:focus-visible { outline: 2px solid #ffdf9e; outline-offset: 2px; box-shadow: none; }
+
+/* Second tooltip line on the wrench toggle: how to reach the options. */
+#tooltip .mtb-tooltip-hint { opacity: 0.75; font-size: 0.9em; }
+
+/* Options dialog: standard Foundry form; only the small additions are styled here. */
+.mtb-options {
+  --mtb-accent: #ffbe46;
+}
+.mtb-options.theme-light,
+body.theme-light .mtb-options:not(.theme-dark) {
+  --mtb-accent: #8a5200;
+}
+.mtb-options .mtb-options-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mtb-options .mtb-options-live {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+.mtb-options .mtb-options-live i { font-size: 8px; color: var(--mtb-accent); }
+.mtb-options .mtb-options-warning {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--color-level-warning-border, #b18404);
+  background: rgba(214, 150, 0, 0.12);
+}
+.mtb-options .mtb-options-warning i { color: var(--color-level-warning, #ee9b3a); }
+.mtb-options .form-fields select[name="source"] { flex: 1; min-width: 0; }
+.mtb-options .form-fields .mtb-preview {
+  flex: none;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.mtb-options .form-fields .mtb-preview[aria-pressed="true"] i { color: var(--mtb-accent); }
 
 /* GM toggle: a small icon tile docked to the outside right edge of the players panel,
    level with its bottom (the latency/FPS row). Absolutely positioned, so it takes no space
