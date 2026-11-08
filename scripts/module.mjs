@@ -81,8 +81,10 @@ function syncGMBanner() {
 
 const TOGGLE_ID = "mtb-players-toggle";
 
-// GM toggle: a native-sized icon button inside the players panel's stats row, just before the
-// expand caret, so it lives in the panel and moves with it (collapsed, expanded, any player count).
+// GM toggle: a small icon tile docked to the outside right edge of the players panel
+// (#players-active), level with its bottom. Being a child of the panel it moves with it
+// (collapsed, expanded, any player count) without taking any space from the core layout
+// (the latency/FPS row stays exactly as core lays it out).
 // The Players app replaces its content on every render, so this re-inserts idempotently.
 function syncPlayersButton() {
   if (!game.user?.isGM) return;
@@ -96,12 +98,8 @@ function syncPlayersButton() {
     btn.className = "icon fa-solid fa-screwdriver-wrench";
     btn.addEventListener("click", () => game.settings.set(MODULE_ID, "active", !isActive()));
   }
-  const caret = players.querySelector("#players-expand");
-  if (caret) {
-    if (btn.nextElementSibling !== caret) caret.before(btn);
-  } else if (btn.parentElement !== players) {
-    players.prepend(btn); // fallback if the core template ever changes
-  }
+  const host = players.querySelector("#players-active") ?? players; // fallback if the template changes
+  if (host.lastElementChild !== btn) host.append(btn);
   const on = isActive();
   players.classList.toggle("mtb-break-on", on);
   btn.setAttribute("aria-pressed", String(on));

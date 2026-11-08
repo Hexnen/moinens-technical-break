@@ -6,7 +6,7 @@ with a "Turn off" button.
 
 - Settings: *Technical break active*, *Screen title*, *Message* (world scope, applies live).
 - Macro API: `game.modules.get("moinens-technical-break").api.enable() / disable() / toggle()`.
-- GM wrench button in the players panel (latency/FPS row, bottom-left) toggles the break.
+- GM wrench tile docked to the right edge of the players panel (bottom-left) toggles the break.
 - Turning the break off reloads the players' pages.
 
 Install via manifest URL:

@@ -89,41 +89,50 @@ body.mtb-locked { background: #0d0f12 !important; }
   cursor: pointer;
 }
 
-/* GM toggle: icon button in the players panel's stats row, next to the expand caret.
-   Size, padding, background and focus come from core `#players #performance-stats button`. */
+/* GM toggle: a small icon tile docked to the outside right edge of the players panel,
+   level with its bottom (the latency/FPS row). Absolutely positioned, so it takes no space
+   from the core layout; as a child of #players-active it moves and fades with the panel. */
 #players {
   --mtb-on-color: #ffbe46;
-  --mtb-on-bg: rgba(255, 190, 70, 0.16);
+  --mtb-on-bg: rgba(60, 40, 8, 0.85);
   --mtb-on-border: rgba(255, 190, 70, 0.55);
 }
 body.theme-light #players,
 .themed.theme-light #players {
   --mtb-on-color: #8a5200;
-  --mtb-on-bg: rgba(138, 82, 0, 0.14);
+  --mtb-on-bg: rgba(255, 236, 200, 0.85);
   --mtb-on-border: rgba(138, 82, 0, 0.55);
 }
-#players #performance-stats #mtb-players-toggle {
-  /* Pairs with the caret (2px apart instead of the row's 8px gap) and stays narrow, so
-     "Latency 120ms  FPS 144" still fits the 200px panel. */
-  flex: 0 0 18px;
-  width: 18px;
-  margin-inline-end: -6px;
-  border-radius: 4px;
-  font-size: var(--font-size-12, 12px);
+#players #players-active { position: relative; }
+#players #mtb-players-toggle {
+  --button-size: 24px;
+  position: absolute;
+  left: calc(100% + 4px);
+  bottom: -1px; /* outer edges flush with the panel's border */
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--background-color);
   color: var(--text-color);
-  transition: color 150ms ease-out, background-color 150ms ease-out;
+  font-size: var(--font-size-12, 12px);
+  pointer-events: all;
+  transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
 }
-#players #performance-stats #mtb-players-toggle:hover {
+#players #mtb-players-toggle:hover {
+  background: var(--background-color);
+  border-color: var(--border-color);
   color: var(--color-text-emphatic);
 }
-#players #performance-stats #mtb-players-toggle[aria-pressed="true"] {
+#players #mtb-players-toggle[aria-pressed="true"],
+#players #mtb-players-toggle[aria-pressed="true"]:hover {
   background: var(--mtb-on-bg);
+  border-color: var(--mtb-on-border);
   color: var(--mtb-on-color);
 }
-#players #performance-stats #mtb-players-toggle[aria-pressed="true"]:hover {
-  background: var(--mtb-on-bg);
-  color: var(--color-text-emphatic);
-}
+#players #mtb-players-toggle[aria-pressed="true"]:hover { color: var(--color-text-emphatic); }
 /* Break on = players locked out: the panel that lists them carries a quiet amber edge. */
 #players.mtb-break-on #players-active {
   border-color: var(--mtb-on-border);
