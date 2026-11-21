@@ -38,7 +38,11 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return new BreakOptionsApp().render({ force: true });
   }
 
-  #preview = new BreakPlayer({ onChange: () => this.#syncPreviewButton() });
+  #preview = new BreakPlayer({
+    onChange: () => this.#syncPreviewButton(),
+    // Moved/renamed/missing files only show up when loaded: tell the GM instead of failing silently.
+    onFail: () => ui.notifications.warn("MTB.Options.PreviewFailed", { localize: true })
+  });
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);

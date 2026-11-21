@@ -34,6 +34,7 @@
   "MTB.Options.Missing": "The music chosen earlier no longer exists, so players hear silence. Pick something else or keep silence.",
   "MTB.Options.Preview": "Preview",
   "MTB.Options.PreviewStop": "Stop",
+  "MTB.Options.PreviewFailed": "Could not play the break audio: the file(s) may be missing or in an unsupported format. See the browser console for paths.",
   "MTB.Options.VolumeLabel": "Volume (%)",
   "MTB.Options.VolumeHint": "Multiplied by each player's own music volume.",
   "MTB.Options.Save": "Save"

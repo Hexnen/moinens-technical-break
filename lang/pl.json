@@ -34,6 +34,7 @@
   "MTB.Options.Missing": "Wybrana wcześniej muzyka już nie istnieje, więc gracze słyszą ciszę. Wybierz inną albo zostaw ciszę.",
   "MTB.Options.Preview": "Odsłuchaj",
   "MTB.Options.PreviewStop": "Zatrzymaj",
+  "MTB.Options.PreviewFailed": "Nie udało się odtworzyć muzyki przerwy: plik(i) mogą nie istnieć lub mieć nieobsługiwany format. Ścieżki są w konsoli przeglądarki.",
   "MTB.Options.VolumeLabel": "Głośność (%)",
   "MTB.Options.VolumeHint": "U każdego gracza mnożona przez jego głośność muzyki.",
   "MTB.Options.Save": "Zapisz"

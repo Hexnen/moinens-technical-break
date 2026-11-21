@@ -11,8 +11,10 @@
 export const OWN_MEDIA = new WeakSet();
 
 export class BreakPlayer {
-  constructor({ onChange } = {}) {
+  constructor({ onChange, onFail } = {}) {
     this.onChange = onChange ?? (() => {});
+    /** Called once when every track failed to load and playback gave up. */
+    this.onFail = onFail ?? (() => {});
   }
 
   /** @type {HTMLAudioElement[]} */
@@ -136,12 +138,17 @@ export class BreakPlayer {
     console.warn(`moinens-technical-break | break audio could not load ${el.currentSrc || el.src}`);
     if (spec.kind === "simultaneous") {
       el.pause();
-      if (this.#errors >= this.#els.length) this.stop();
+      if (this.#errors >= this.#els.length) this.#giveUp();
       return;
     }
     // A whole cycle of failures: give up quietly instead of looping on broken files.
-    if (this.#errors >= spec.tracks.length) return this.stop();
+    if (this.#errors >= spec.tracks.length) return this.#giveUp();
     this.#advance(token);
+  }
+
+  #giveUp() {
+    this.stop();
+    try { this.onFail(this); } catch (err) { console.error(err); }
   }
 
   #makeOrder() {
