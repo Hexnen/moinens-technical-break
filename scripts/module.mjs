@@ -211,6 +211,8 @@ function updateAudioUI() {
 /* -------------------------------------------- */
 
 function renderOverlayContent(el) {
+  // Re-rendering (the ready hook, a title/message edit) replaces the focused node: keep focus in the overlay.
+  const hadFocus = el.contains(document.activeElement);
   const title = game.settings.get(MODULE_ID, "title") || loc("MTB.DefaultTitle");
   const message = game.settings.get(MODULE_ID, "message") || loc("MTB.DefaultMessage");
   el.innerHTML = `
@@ -222,6 +224,7 @@ function renderOverlayContent(el) {
       <button type="button" data-mtb-allow class="mtb-reload"><i class="fa-solid fa-rotate" inert></i> ${loc("MTB.Reload")}</button>
     </div>`;
   el.querySelector(".mtb-reload").addEventListener("click", () => window.location.reload());
+  if (hadFocus) el.querySelector(".mtb-card")?.focus({ preventScroll: true });
   updateAudioUI();
 }
 
@@ -240,7 +243,9 @@ function lock() {
   const first = !locked;
   if (first) {
     locked = true;
-    for (const type of BLOCKED_EVENTS) window.addEventListener(type, swallow, { capture: true });
+    // passive:false: wheel listeners on window default to passive in Chromium, which ignores
+    // preventDefault and logs an intervention warning on every scroll.
+    for (const type of BLOCKED_EVENTS) window.addEventListener(type, swallow, { capture: true, passive: false });
     installSilence();
     if (!game.ready) installNoCanvas(); // before the canvas is initialized
   }
