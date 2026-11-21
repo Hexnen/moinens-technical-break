@@ -28,6 +28,12 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static open() {
     if (!game.user?.isGM) return;
     const existing = foundry.applications.instances.get("mtb-options");
+    if (existing?.rendered) {
+      // Re-rendering would reset the form and drop unsaved edits: just restore and raise the window.
+      if (existing.minimized) existing.maximize().then(() => existing.bringToFront());
+      else existing.bringToFront();
+      return existing;
+    }
     if (existing) return existing.render({ force: true });
     return new BreakOptionsApp().render({ force: true });
   }
