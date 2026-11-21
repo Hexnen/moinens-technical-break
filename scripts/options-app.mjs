@@ -84,6 +84,17 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return context;
   }
 
+  /**
+   * The settings menu creates a fresh instance on every click, bypassing open(). Two instances share
+   * the id "mtb-options", so the new element would replace the old one in the DOM and orphan it,
+   * leaving its preview audio playing with no stop button. Close the old instance first.
+   */
+  async _preFirstRender(context, options) {
+    await super._preFirstRender(context, options);
+    const existing = foundry.applications.instances.get(this.id);
+    if (existing && existing !== this) await existing.close({ animate: false }).catch(() => {});
+  }
+
   _onRender(context, options) {
     super._onRender(context, options);
     const form = this.element;
