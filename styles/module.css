@@ -267,7 +267,10 @@ body.theme-light .mtb-options:not(.theme-dark) {
 /* GM toggle: a small icon tile docked to the outside right edge of the players panel,
    level with its bottom (the latency/FPS row). Absolutely positioned, so it takes no space
    from the core layout; as a child of #players-active it moves and fades with the panel. */
-#players {
+/* Same cascade as core: the nearest .themed ancestor (#interface, "Interface" theme) beats the
+   body class ("Applications" theme), so a dark interface under light applications stays dark. */
+#players,
+.themed.theme-dark #players {
   --mtb-on-color: #ffbe46;
   --mtb-on-bg: rgba(60, 40, 8, 0.85);
   --mtb-on-border: rgba(255, 190, 70, 0.55);
