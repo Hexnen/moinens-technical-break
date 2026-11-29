@@ -312,7 +312,9 @@ function syncPlayersButton() {
     btn.type = "button";
     btn.id = TOGGLE_ID;
     btn.className = "icon fa-solid fa-screwdriver-wrench";
-    btn.addEventListener("click", () => game.settings.set(MODULE_ID, "active", !isActive()));
+    // Set the value this button promises (the opposite of what it shows), not the opposite of a fresh
+    // read: if another GM already flipped the break, a "toggle" would silently undo their change.
+    btn.addEventListener("click", () => game.settings.set(MODULE_ID, "active", btn.getAttribute("aria-pressed") !== "true"));
     btn.addEventListener("contextmenu", event => {
       event.preventDefault();
       event.stopPropagation();
@@ -389,7 +391,9 @@ Hooks.once("init", () => {
   game.modules.get(MODULE_ID).api = {
     enable: () => game.settings.set(MODULE_ID, "active", true),
     disable: () => game.settings.set(MODULE_ID, "active", false),
-    toggle: () => game.settings.set(MODULE_ID, "active", !isActive()),
+    // toggle(true|false) sets that value; toggle() flips the value read now (callers that showed a
+    // state to a user should pass the value they promised).
+    toggle: on => game.settings.set(MODULE_ID, "active", typeof on === "boolean" ? on : !isActive()),
     openOptions: () => BreakOptionsApp.open(),
     isActive
   };

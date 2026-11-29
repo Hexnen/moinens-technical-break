@@ -38,6 +38,13 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
     return new BreakOptionsApp().render({ force: true });
   }
 
+  /**
+   * Stored values of the edited settings when the form was rendered. Save writes only the fields the
+   * user changed since then, so a second GM's change to another field is not overwritten with this
+   * form's stale copy.
+   */
+  #baseline = null;
+
   #preview = new BreakPlayer({
     onChange: () => this.#syncPreviewButton(),
     // Moved/renamed/missing files only show up when loaded: tell the GM instead of failing silently.
@@ -46,6 +53,7 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    this.#baseline = BreakOptionsApp.#readStored();
     const cfg = readAudioConfig();
     let source = configToSource(cfg);
     const missing = source !== "none" && !resolveAudio(cfg);
@@ -162,17 +170,57 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
     else this.#startPreview();
   }
 
+  /** Raw stored values of the settings this form edits. */
+  static #readStored() {
+    const get = key => { try { return foundry.utils.deepClone(game.settings.get(MODULE_ID, key)); } catch { return undefined; } };
+    return { title: get("title"), message: get("message"), audio: get("audio") };
+  }
+
   static async #onSubmit(event, form, formData) {
     const data = formData.object;
-    const changes = [];
-    const setIfChanged = (key, value) => {
-      const current = game.settings.get(MODULE_ID, key);
-      if (!foundry.utils.objectsEqual({ v: current }, { v: value })) changes.push(game.settings.set(MODULE_ID, key, value));
-    };
-    setIfChanged("title", String(data.title ?? "").trim());
-    setIfChanged("message", String(data.message ?? "").replace(/\s+$/, ""));
-    const volume = Number.isFinite(Number(data.volume)) ? Math.clamp(Number(data.volume) / 100, 0, 1) : 0.5;
-    setIfChanged("audio", { ...sourceToConfig(data.source), volume });
-    await Promise.all(changes);
+    const writes = planWrites(this.#baseline ?? BreakOptionsApp.#readStored(), {
+      title: String(data.title ?? "").trim(),
+      message: String(data.message ?? "").replace(/\s+$/, ""),
+      audio: {
+        ...sourceToConfig(data.source),
+        volume: Number.isFinite(Number(data.volume)) ? Math.clamp(Number(data.volume) / 100, 0, 1) : 0.5
+      }
+    }, readAudioConfig(), (a, b) => foundry.utils.objectsEqual({ v: a }, { v: b }));
+    await Promise.all(Object.entries(writes).map(([key, value]) => game.settings.set(MODULE_ID, key, value)));
   }
+}
+
+/**
+ * Which settings a Save writes (pure; exported for tests). A field is written only when the form's
+ * value differs from the value stored when the form was rendered (`baseline`), never by comparison
+ * with the current value: otherwise a field this GM never touched would overwrite a newer value
+ * another GM saved meanwhile. The audio setting is one object holding two independent controls
+ * (source, volume): a changed control is laid over the FRESH stored audio, keeping the other one.
+ * @param {{title, message, audio}} baseline  raw stored values at render time
+ * @param {{title, message, audio}} form      normalized form values
+ * @param {object} freshAudio                 readAudioConfig() now
+ * @param {(a, b) => boolean} equal
+ * @returns {Record<string, *>}  settings key -> value to write
+ */
+export function planWrites(baseline, form, freshAudio, equal) {
+  const out = {};
+  for (const key of ["title", "message"]) {
+    if (!equal(baseline[key], form[key])) out[key] = form[key];
+  }
+  const base = baseline.audio && typeof baseline.audio === "object" ? baseline.audio : {};
+  const sourceKeys = ["mode", "playlist", "sound"];
+  const sourceChanged = sourceKeys.some(k => !equal(base[k], form.audio[k]));
+  const volumeChanged = !equal(base.volume, form.audio.volume);
+  // Same rule as before for anything else in the stored object (unknown keys): a rewrite drops them.
+  const extraKeys = Object.keys(base).some(k => !sourceKeys.includes(k) && k !== "volume");
+  if (sourceChanged || volumeChanged || extraKeys) {
+    const next = {
+      mode: (sourceChanged ? form.audio : freshAudio).mode,
+      playlist: (sourceChanged ? form.audio : freshAudio).playlist,
+      sound: (sourceChanged ? form.audio : freshAudio).sound,
+      volume: (volumeChanged ? form.audio : freshAudio).volume
+    };
+    out.audio = next;
+  }
+  return out;
 }
