@@ -1,4 +1,4 @@
-import { MODULE_ID, readAudioConfig, configToSource, sourceToConfig, resolveAudio, effectiveVolume } from "./shared.mjs";
+import { MODULE_ID, getSetting, readAudioConfig, configToSource, sourceToConfig, resolveAudio, effectiveVolume } from "./shared.mjs";
 import { BreakPlayer } from "./break-audio.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -81,8 +81,8 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
       .sort((a, b) => collator.compare(a.name, b.name));
 
     return Object.assign(context, {
-      title: game.settings.get(MODULE_ID, "title"),
-      message: game.settings.get(MODULE_ID, "message"),
+      title: getSetting("title"),
+      message: getSetting("message"),
       defaultTitle: game.i18n.localize("MTB.DefaultTitle"),
       defaultMessage: game.i18n.localize("MTB.DefaultMessage"),
       noneSelected: source === "none",
@@ -90,7 +90,7 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
       noPlaylists: !playlists.length,
       missing,
       volume: Math.round(cfg.volume * 100),
-      active: !!game.settings.get(MODULE_ID, "active")
+      active: !!getSetting("active")
     });
   }
 
@@ -172,7 +172,7 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
 
   /** Raw stored values of the settings this form edits. */
   static #readStored() {
-    const get = key => { try { return foundry.utils.deepClone(game.settings.get(MODULE_ID, key)); } catch { return undefined; } };
+    const get = key => { try { return foundry.utils.deepClone(getSetting(key)); } catch { return undefined; } };
     return { title: get("title"), message: get("message"), audio: get("audio") };
   }
 

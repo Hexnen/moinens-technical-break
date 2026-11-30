@@ -3,10 +3,23 @@ export const MODULE_ID = "moinens-technical-break";
 /** Default value of the "audio" world setting. `volume` is the slider position 0..1 (perceptual). */
 export const AUDIO_DEFAULT = Object.freeze({ mode: "none", playlist: "", sound: "", volume: 0.5 });
 
+/* Single settings-read point (cleanup C6; S9 `settings.get` of dev-shared/sync-primitives.md
+ * replaces these two). Both go through game.settings.get at call time, so the in-memory
+ * noCanvas override in module.mjs still applies. */
+
+/** Plain read (throws before registration, like game.settings.get). */
+export function getSetting(key, namespace = MODULE_ID) {
+  return game.settings.get(namespace, key);
+}
+
+/** Tolerant read: an exception (e.g. not registered yet) gives `fallback`. */
+export function readSetting(key, fallback, namespace = MODULE_ID) {
+  try { return game.settings.get(namespace, key); } catch { return fallback; }
+}
+
 /** Read the break-audio setting, tolerating missing or malformed stored values. */
 export function readAudioConfig() {
-  let raw;
-  try { raw = game.settings.get(MODULE_ID, "audio"); } catch { raw = null; }
+  const raw = readSetting("audio", null);
   const cfg = { ...AUDIO_DEFAULT, ...(raw && typeof raw === "object" ? raw : {}) };
   if (!["none", "sound", "playlist"].includes(cfg.mode)) cfg.mode = "none";
   cfg.volume = Number.isFinite(Number(cfg.volume)) ? Math.clamp(Number(cfg.volume), 0, 1) : AUDIO_DEFAULT.volume;
@@ -61,8 +74,7 @@ export function resolveAudio(cfg) {
 
 /** Slider position (0..1) -> playback volume, scaled by this client's own music volume (read only). */
 export function effectiveVolume(sliderValue) {
-  let global = 1;
-  try { global = Number(game.settings.get("core", "globalPlaylistVolume")) ?? 1; } catch { /* not registered yet */ }
+  const global = Number(readSetting("globalPlaylistVolume", 1, "core")) ?? 1; // 1 while not registered yet
   const curve = foundry.audio?.AudioHelper?.inputToVolume?.(sliderValue) ?? Math.pow(sliderValue, 1.5);
   return Math.clamp(curve * (Number.isFinite(global) ? global : 1), 0, 1);
 }

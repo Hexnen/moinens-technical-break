@@ -1,4 +1,4 @@
-import { MODULE_ID, AUDIO_DEFAULT, readAudioConfig, resolveAudio, effectiveVolume } from "./shared.mjs";
+import { MODULE_ID, AUDIO_DEFAULT, getSetting, readAudioConfig, resolveAudio, effectiveVolume } from "./shared.mjs";
 import { BreakPlayer, OWN_MEDIA } from "./break-audio.mjs";
 import { BreakOptionsApp } from "./options-app.mjs";
 
@@ -14,7 +14,7 @@ const BLOCKED_EVENTS = ["keydown", "keyup", "keypress", "wheel", "contextmenu", 
 
 let locked = false;
 
-const isActive = () => game.settings.get(MODULE_ID, "active");
+const isActive = () => getSetting("active");
 const isBlockedUser = () => !game.user?.isGM;
 const loc = key => game.i18n.localize(key);
 
@@ -213,8 +213,8 @@ function updateAudioUI() {
 function renderOverlayContent(el) {
   // Re-rendering (the ready hook, a title/message edit) replaces the focused node: keep focus in the overlay.
   const hadFocus = el.contains(document.activeElement);
-  const title = game.settings.get(MODULE_ID, "title") || loc("MTB.DefaultTitle");
-  const message = game.settings.get(MODULE_ID, "message") || loc("MTB.DefaultMessage");
+  const title = getSetting("title") || loc("MTB.DefaultTitle");
+  const message = getSetting("message") || loc("MTB.DefaultMessage");
   el.innerHTML = `
     <div class="mtb-card" role="alertdialog" aria-modal="true" aria-labelledby="mtb-title" aria-describedby="mtb-message" tabindex="-1">
       <div class="mtb-icon" aria-hidden="true"><i class="fa-solid fa-screwdriver-wrench"></i></div>
