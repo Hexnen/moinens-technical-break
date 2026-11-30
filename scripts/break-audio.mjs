@@ -6,6 +6,7 @@
  * States: "idle" (nothing to play), "loading", "playing", "blocked" (the browser refused to
  * start audio without a user gesture; call resume() from a click to start it).
  */
+import { MODULE_ID } from "./shared.mjs";
 
 /** Elements created here; the break's media guard leaves them unmuted. */
 export const OWN_MEDIA = new WeakSet();
@@ -135,7 +136,7 @@ export class BreakPlayer {
     const spec = this.#spec;
     if (!spec) return;
     this.#errors++;
-    console.warn(`moinens-technical-break | break audio could not load ${el.currentSrc || el.src}`);
+    console.warn(`${MODULE_ID} | break audio could not load ${el.currentSrc || el.src}`);
     if (spec.kind === "simultaneous") {
       el.pause();
       if (this.#errors >= this.#els.length) this.#giveUp();
