@@ -15,7 +15,11 @@ const BLOCKED_EVENTS = ["keydown", "keyup", "keypress", "wheel", "contextmenu", 
 let locked = false;
 
 const isActive = () => getSetting("active");
-const isBlockedUser = () => !game.user?.isGM;
+// moinens-obs-director: its recording "Kamera" client is a spectator. When that module pauses the recording for the break it asks not to be
+// locked (no frozen canvas, no reload at the end: the recording resumes on its own). With that module off, or set to record the break
+// screen, the Kamera is locked like any player. isCamera(user, "break") answers that.
+const isRecordingCamera = () => { const m = game.modules.get("moinens-obs-director"); try { return !!(m?.active && m.api?.isCamera?.(game.user, "break")); } catch { return false; } };
+const isBlockedUser = () => !game.user?.isGM && !isRecordingCamera();
 const loc = key => game.i18n.localize(key);
 
 function esc(s) {
