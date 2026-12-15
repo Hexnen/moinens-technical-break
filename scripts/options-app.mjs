@@ -57,7 +57,12 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
     const cfg = readAudioConfig();
     let source = configToSource(cfg);
     const missing = source !== "none" && !resolveAudio(cfg);
-    if (missing) source = "none";
+    if (missing) {
+      // the form shows "None" for a choice that cannot play now (an empty or deleted playlist): that is the
+      // unchanged state, so Save keeps the stored choice unless the GM picks something else
+      source = "none";
+      this.#baseline.audio = { ...this.#baseline.audio, ...sourceToConfig(source) };
+    }
 
     const collator = new Intl.Collator(game.i18n.lang);
     const untitled = game.i18n.localize("MTB.Options.Untitled");
