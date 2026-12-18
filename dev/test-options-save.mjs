@@ -9,7 +9,7 @@ Math.clamp ??= (v, a, b) => Math.min(b, Math.max(a, v));
 globalThis.CONST = { PLAYLIST_MODES: { SHUFFLE: 1, SIMULTANEOUS: 2 } };
 globalThis.foundry = {
   applications: { api: { ApplicationV2: class { async _prepareContext() { return {}; } }, HandlebarsApplicationMixin: (C) => C }, instances: new Map() },
-  utils: { deepClone: (v) => structuredClone(v), objectsEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b) }
+  utils: { deepClone: (v) => structuredClone(v), equals: (a, b) => JSON.stringify(a) === JSON.stringify(b), objectsEqual: () => { throw new Error("deprecated in v14"); } }
 };
 const playlist = { id: "p1", name: "Break music", mode: 0, sounds: { contents: [], get: () => undefined } };
 globalThis.game = {

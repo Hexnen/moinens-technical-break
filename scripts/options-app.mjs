@@ -190,7 +190,7 @@ export class BreakOptionsApp extends HandlebarsApplicationMixin(ApplicationV2) {
         ...sourceToConfig(data.source),
         volume: Number.isFinite(Number(data.volume)) ? Math.clamp(Number(data.volume) / 100, 0, 1) : 0.5
       }
-    }, readAudioConfig(), (a, b) => foundry.utils.objectsEqual({ v: a }, { v: b }));
+    }, readAudioConfig(), (a, b) => (foundry.utils.equals ?? foundry.utils.objectsEqual)({ v: a }, { v: b }));
     await Promise.all(Object.entries(writes).map(([key, value]) => game.settings.set(MODULE_ID, key, value)));
   }
 }
